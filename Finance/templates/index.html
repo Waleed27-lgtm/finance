@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+{% block main %}
+<h1 class="mb-4">Portfolio</h1>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-light">
+        <tr>
+            <th>Symbol</th>
+            <th>Name</th>
+            <th>Shares</th>
+            <th>Price</th>
+            <th>Total Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for stock in stocks %}
+        <tr>
+            <td>{{ stock.symbol }}</td>
+            <td>{{ stock.name }}</td>
+            <td>{{ stock.total_shares }}</td>
+            <td>{{ stock.price | usd }}</td>
+            <td>{{ stock.value | usd }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="table-secondary">
+            <td colspan="4" align="right"><strong>Cash</strong></td>
+            <td>{{ cash }}</td>
+        </tr>
+        <tr class="table-secondary">
+            <td colspan="4" align="right"><strong>Total Value</strong></td>
+            <td>{{ total_value }}</td>
+        </tr>
+        <tr class="table-success">
+            <td colspan="4" align="right"><strong>Grand Total</strong></td>
+            <td>{{ grand_total }}</td>
+        </tr>
+    </tbody>
+</table>
+{% endblock %}

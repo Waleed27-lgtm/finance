@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quote
+{% endblock %}
+
+{% block main %}
+<h1 class="mb-4">Get a Stock Quote</h1>
+
+<form action="{{ url_for('quote') }}" method="post" class="w-50 mx-auto mb-4">
+    <div class="mb-3">
+        <input
+            autocomplete="off"
+            autofocus
+            class="form-control"
+            id="symbol"
+            name="symbol"
+            placeholder="Enter stock symbol (e.g., AAPL)"
+            type="text"
+            required
+        >
+    </div>
+
+    <button class="btn btn-primary w-100" type="submit">Get Quote</button>
+</form>
+
+{% if quote %}
+<div class="card w-50 mx-auto mt-4 text-center shadow-sm">
+    <div class="card-body">
+        <h3 class="card-title mb-3">{{ quote.name }} ({{ quote.symbol }})</h3>
+        <p class="card-text fs-5">
+            Current Price: <strong>{{ quote.price | usd }}</strong>
+        </p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

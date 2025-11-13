@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell Shares
+{% endblock %}
+
+{% block main %}
+<h1 class="mb-4">Sell Shares</h1>
+
+<form action="{{ url_for('sell') }}" method="post" class="w-50 mx-auto">
+    <div class="mb-3">
+        <label for="symbol" class="form-label">Select Stock</label>
+        <select class="form-select" id="symbol" name="symbol" required>
+            <option value="">Select a stock</option>
+            {% for stock in stocks %}
+                <option value="{{ stock.symbol }}">{{ stock.symbol }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <input
+            class="form-control"
+            id="shares"
+            name="shares"
+            placeholder="Number of shares"
+            type="number"
+            min="1"
+            required
+        >
+    </div>
+
+    <button class="btn btn-danger w-100" type="submit">Sell</button>
+</form>
+{% endblock %}
